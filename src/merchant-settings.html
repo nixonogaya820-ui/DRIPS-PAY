@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIPS PAY | Payment Settings</title>
+<style>
+:root{
+ --bg:#080b18;--panel:#11162a;--panel2:#171d35;
+ --border:#29304c;--purple:#8b5cf6;--pink:#ec4899;
+ --text:#f4f5ff;--muted:#929bb8;--green:#22c55e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:235px;position:fixed;inset:0 auto 0 0;
+ background:#0c1021;border-right:1px solid var(--border);
+ padding:25px 17px;z-index:5;
+}
+.logo{font-size:25px;font-weight:900;margin-bottom:35px}
+.logo span{color:var(--pink)}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:2px;margin:20px 10px 12px}
+.nav a{
+ display:block;text-decoration:none;color:var(--muted);
+ padding:13px 12px;border-radius:9px;font-size:13px;margin-bottom:5px;
+}
+.nav a:hover,.nav a.active{background:#241a3e;color:white}
+.nav a.active{border-left:3px solid var(--pink)}
+.main{margin-left:235px;width:calc(100% - 235px);padding:30px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.header h1{font-size:25px;margin-bottom:7px}
+.header p{font-size:13px;color:var(--muted)}
+.avatar{
+ width:40px;height:40px;border-radius:50%;
+ background:linear-gradient(130deg,var(--purple),var(--pink));
+ display:grid;place-items:center;font-weight:bold;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:23px;margin-bottom:18px;
+}
+.card h2{font-size:16px;margin-bottom:8px}
+.description{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.method{
+ background:#0b1021;border:1px solid var(--border);
+ padding:17px;border-radius:11px;text-align:left;color:white;
+ cursor:pointer;display:flex;align-items:center;gap:12px;
+}
+.method.active{border-color:var(--pink);background:#251b3c}
+.method .icon{font-size:24px}
+.method strong{display:block;font-size:13px;margin-bottom:5px}
+.method small{font-size:10px;color:var(--muted)}
+label{display:block;font-size:12px;color:#c5c9dc;margin:17px 0 8px}
+input,select{
+ width:100%;background:#0b1021;border:1px solid var(--border);
+ color:white;padding:13px;border-radius:9px;outline:none;font-size:13px;
+}
+input:focus,select:focus{border-color:var(--purple)}
+.fields{display:none}
+.fields.show{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.save{
+ border:0;border-radius:10px;padding:14px 22px;
+ background:linear-gradient(100deg,var(--purple),var(--pink));
+ color:white;font-weight:bold;cursor:pointer;margin-top:20px;
+}
+.note{
+ background:#191d34;border:1px solid var(--border);
+ border-radius:9px;padding:13px;color:var(--muted);
+ font-size:11px;line-height:1.7;margin-top:15px;
+}
+.message{display:none;margin-top:15px;font-size:12px;padding:12px;border-radius:8px}
+.message.ok{display:block;color:#86efac;background:#123a2a}
+.message.err{display:block;color:#fda4af;background:#431f2a}
+.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:750px){
+ .sidebar{display:none}
+ .main{margin-left:0;width:100%;padding:20px 14px}
+ .methods{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.methods,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="logo">DRIPS<span>PAY</span></div>
+ <div class="nav-label">MERCHANT MENU</div>
+ <nav class="nav">
+  <a href="index.html">▦ Dashboard</a>
+  <a href="checkout.html">▣ Checkout</a>
+  <a href="#">⇄ Transactions</a>
+  <a href="#" class="active">⚙ Payment Settings</a>
+  <a href="#">◉ Support</a>
+ </nav>
+ <div class="nav-label">ACCOUNT</div>
+ <nav class="nav"><a href="#">↪ Sign out</a></nav>
+</aside>
+
+<main class="main">
+ <header class="header">
+  <div>
+   <h1>Payment Settings</h1>
+   <p>Choose where your business receives customer payments.</p>
+  </div>
+  <div class="avatar">M</div>
+ </header>
+
+ <section class="card">
+  <h2>Choose Payment Destination</h2>
+  <p class="description">
+   Select the payment method your business wants to use.
+   Your payment details will be connected to your merchant account.
+  </p>
+
+  <div class="methods">
+   <button class="method active" onclick="selectMethod('mpesa',this)">
+    <span class="icon">📱</span>
+    <span><strong>M-Pesa Number</strong><small>Receive through mobile money</small></span>
+   </button>
+
+   <button class="method" onclick="selectMethod('till',this)">
+    <span class="icon">🏪</span>
+    <span><strong>Buy Goods / Till</strong><small>Business till number</small></span>
+   </button>
+
+   <button class="method" onclick="selectMethod('paybill',this)">
+    <span class="icon">🧾</span>
+    <span><strong>Paybill</strong><small>Business paybill account</small></span>
+   </button>
+
+   <button class="method" onclick="selectMethod('bank',this)">
+    <span class="icon">🏦</span>
+    <span><strong>Bank Account</strong><small>Receive into your bank</small></span>
+   </button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Destination Details</h2>
+  <p class="description">Enter the account information belonging to your business.</p>
+
+  <div id="mpesa" class="fields show">
+   <label>M-Pesa Phone Number</label>
+   <input id="mpesaPhone" type="tel" placeholder="e.g. 0712345678">
+   <label>Account Holder Name</label>
+   <input id="mpesaName" type="text" placeholder="Registered account name">
+  </div>
+
+  <div id="till" class="fields">
+   <label>Buy Goods / Till Number</label>
+   <input id="tillNumber" type="text" placeholder="Enter your till number">
+   <label>Business Name</label>
+   <input id="tillName" type="text" placeholder="Registered business name">
+  </div>
+
+  <div id="paybill" class="fields">
+   <label>Paybill Number</label>
+   <input id="paybillNumber" type="text" placeholder="Enter paybill number">
+   <label>Account Number / Reference</label>
+   <input id="paybillAccount" type="text" placeholder="Enter account number">
+   <label>Business Name</label>
+   <input id="paybillName" type="text" placeholder="Registered business name">
+  </div>
+
+  <div id="bank" class="fields">
+   <label>Select Bank</label>
+   <select id="bankName">
+    <option value="">Choose your bank</option>
+    <option>KCB Bank Kenya</option>
+    <option>Equity Bank</option>
+    <option>Family Bank</option>
+    <option>Co-operative Bank of Kenya</option>
+    <option>Absa Bank Kenya</option>
+    <option>NCBA Bank</option>
+    <option>Stanbic Bank Kenya</option>
+    <option>I&M Bank</option>
+    <option>National Bank of Kenya</option>
+    <option>DTB Kenya</option>
+    <option>Standard Chartered Bank Kenya</option>
+    <option>Bank of Baroda</option>
+    <option>Bank of India</option>
+    <option>Prime Bank</option>
+    <option>Access Bank Kenya</option>
+    <option>Other Bank</option>
+   </select>
+   <label>Account Holder Name</label>
+   <input id="bankHolder" type="text" placeholder="Full account holder name">
+   <div class="row">
+    <div>
+     <label>Account Number</label>
+     <input id="bankAccount" type="text" placeholder="Account number">
+    </div>
+    <div>
+     <label>Branch (Optional)</label>
+     <input id="bankBranch" type="text" placeholder="Branch">
+    </div>
+   </div>
+  </div>
+
+  <div class="note">
+   🔒 Keep your account information private. DRIPS PAY will only use
+   verified payment-provider integrations to process payments.
+   Never enter your M-Pesa PIN here.
+  </div>
+
+  <button class="save" onclick="saveSettings()">Save Payment Settings</button>
+  <div id="message" class="message"></div>
+ </section>
+
+ <div class="footer">© 2026 DRIPS PAY · Merchant Payment Portal</div>
+</main>
+</div>
+
+<script>
+let currentMethod="mpesa";
+
+function selectMethod(method,button){
+ currentMethod=method;
+ document.querySelectorAll(".method").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.querySelectorAll(".fields").forEach(f=>f.classList.remove("show"));
+ document.getElementById(method).classList.add("show");
+ document.getElementById("message").className="message";
+}
+
+function saveSettings(){
+ const required={
+  mpesa:["mpesaPhone","mpesaName"],
+  till:["tillNumber","tillName"],
+  paybill:["paybillNumber","paybillAccount","paybillName"],
+  bank:["bankName","bankHolder","bankAccount"]
+ };
+
+ for(const id of required[currentMethod]){
+  if(!document.getElementById(id).value.trim()){
+   showMessage("Please complete all required fields.","err");
+   return;
+  }
+ }
+
+ if(currentMethod==="mpesa"){
+  const phone=document.getElementById("mpesaPhone").value.replace(/\s/g,"");
+  if(!/^(?:\+254|254|0)?7\d{8}$/.test(phone)){
+   showMessage("Enter a valid Kenyan mobile number.","err");
+   return;
+  }
+ }
+
+ const data={method:currentMethod,details:{}};
+ required[currentMethod].forEach(id=>{
+  data.details[id]=document.getElementById(id).value.trim();
+ });
+ if(currentMethod==="bank"){
+  data.details.bankBranch=document.getElementById("bankBranch").value.trim();
+ }
+
+ // Demo only: local browser storage, not a secure server database.
+ // Production settings will be stored under the authenticated merchant ID.
+ localStorage.setItem("dripsPayDemoSettings",JSON.stringify(data));
+ showMessage("Demo settings saved in this browser. Server verification and secure account storage are not connected yet.","ok");
+}
+
+function showMessage(message,type){
+ const box=document.getElementById("message");
+ box.textContent=message;
+ box.className="message "+type;
+}
+</script>
+</body>
+</html>
