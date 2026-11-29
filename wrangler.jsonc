@@ -1,0 +1,21 @@
+
+{
+  "$schema": "https://schema.cloudflare.com/wrangler.json",
+  "name": "drips-pay",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./src",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "drips-pay-db",
+      "database_id": "06f0d53c-fd1e-4396-a500-bb68c518fb4e"
+    }
+  ]
+}
