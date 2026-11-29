@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIPS PAY | Secure Checkout</title>
+<style>
+:root{
+  --bg:#080b18;--panel:#11162a;--border:#29304c;
+  --purple:#8b5cf6;--pink:#ec4899;--text:#f4f5ff;
+  --muted:#929bb8;--green:#22c55e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:radial-gradient(circle at top,#21163e 0%,var(--bg) 48%);
+  color:var(--text);font-family:Arial,sans-serif;
+  min-height:100vh;padding:25px 15px;
+}
+.container{max-width:520px;margin:auto}
+.brand{text-align:center;font-size:25px;font-weight:900;margin:15px 0 25px;letter-spacing:1px}
+.brand span{color:var(--pink)}
+.secure{text-align:center;color:var(--muted);font-size:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:23px;margin-bottom:15px}
+.business{text-align:center}
+.business-icon{
+ width:65px;height:65px;border-radius:17px;margin:auto auto 13px;
+ display:grid;place-items:center;font-size:28px;
+ background:linear-gradient(135deg,var(--purple),var(--pink))
+}
+.business h2{font-size:19px;margin-bottom:7px}
+.business p{font-size:12px;color:var(--muted)}
+.amount{text-align:center;margin-top:20px}
+.amount small{color:var(--muted);font-size:12px}
+.amount h1{font-size:34px;margin-top:7px}
+label{display:block;font-size:12px;color:#c3c8dc;margin:17px 0 8px}
+input,select{
+ width:100%;padding:14px;background:#0b1021;
+ border:1px solid var(--border);border-radius:9px;
+ color:white;outline:none;font-size:14px;
+}
+input:focus,select:focus{border-color:var(--purple)}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.method{
+ border:1px solid var(--border);background:#0b1021;
+ border-radius:11px;padding:15px 9px;text-align:center;
+ color:white;cursor:pointer;font-size:12px;
+}
+.method.active{border-color:var(--pink);background:#241934}
+.method span{display:block;font-size:21px;margin-bottom:8px}
+.hidden{display:none}
+.bank-fields{margin-top:12px}
+.notice{
+ background:#171d35;border:1px solid var(--border);
+ border-radius:9px;padding:12px;color:var(--muted);
+ font-size:11px;line-height:1.6;margin-top:16px
+}
+.pay{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ margin-top:20px;background:linear-gradient(100deg,var(--purple),var(--pink));
+ color:white;font-size:15px;font-weight:bold;cursor:pointer
+}
+.pay:disabled{opacity:.5;cursor:not-allowed}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
+.error{color:#fb7185;font-size:12px;margin-top:10px;display:none}
+@media(max-width:400px){.card{padding:17px}.amount h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="brand">DRIPS<span>PAY</span></div>
+<div class="secure">🔒 SECURE CUSTOMER CHECKOUT</div>
+
+<div class="card business">
+  <div class="business-icon">🏪</div>
+  <h2 id="businessName">Merchant Business</h2>
+  <p>Payment checkout powered by DRIPS PAY</p>
+  <div class="amount">
+    <small>Amount to pay</small>
+    <h1 id="amountDisplay">KSh 0.00</h1>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:17px">Customer Information</h3>
+
+  <label for="customerName">Your full name</label>
+  <input id="customerName" type="text" placeholder="Enter your full name">
+
+  <label for="phone">M-Pesa phone number</label>
+  <input id="phone" type="tel" placeholder="07XXXXXXXX" maxlength="13">
+
+  <label for="amount">Payment amount (KSh)</label>
+  <input id="amount" type="number" min="1" placeholder="Enter amount">
+
+  <h3 style="font-size:16px;margin-top:23px">Payment Method</h3>
+
+  <div class="methods">
+    <button class="method active" data-method="mpesa" onclick="chooseMethod(this)">
+      <span>📱</span>M-Pesa
+    </button>
+    <button class="method" data-method="till" onclick="chooseMethod(this)">
+      <span>🏪</span>Buy Goods / Till
+    </button>
+    <button class="method" data-method="paybill" onclick="chooseMethod(this)">
+      <span>🧾</span>Paybill
+    </button>
+    <button class="method" data-method="bank" onclick="chooseMethod(this)">
+      <span>🏦</span>Bank Account
+    </button>
+  </div>
+
+  <div id="bankFields" class="hidden bank-fields">
+    <label for="bank">Select your bank</label>
+    <select id="bank">
+      <option value="">Choose a bank</option>
+      <option>KCB Bank Kenya</option>
+      <option>Equity Bank</option>
+      <option>Family Bank</option>
+      <option>Co-operative Bank</option>
+      <option>Absa Bank Kenya</option>
+      <option>NCBA Bank</option>
+      <option>Stanbic Bank Kenya</option>
+      <option>I&M Bank</option>
+      <option>National Bank of Kenya</option>
+      <option>DTB Kenya</option>
+      <option>Standard Chartered Kenya</option>
+      <option>Bank of Baroda</option>
+      <option>Bank of India</option>
+      <option>Prime Bank</option>
+      <option>Access Bank Kenya</option>
+      <option>Other Bank</option>
+    </select>
+    <label for="account">Account number</label>
+    <input id="account" type="text" placeholder="Enter account number">
+  </div>
+
+  <div class="notice">
+    Your payment will be directed to the merchant's configured payment destination.
+    Never share your M-Pesa PIN with anyone.
+  </div>
+
+  <p class="error" id="error"></p>
+  <button class="pay" onclick="submitPayment()">Continue to Payment</button>
+  <p class="footer-note" style="text-align:center;color:var(--muted);font-size:10px;margin-top:12px">
+    Payment confirmation must come from the official payment provider.
+  </p>
+</div>
+
+<div class="footer">Powered by DRIPS PAY · Secure Merchant Payments</div>
+</div>
+
+<script>
+let selectedMethod="mpesa";
+
+const params=new URLSearchParams(window.location.search);
+const merchant=params.get("merchant");
+const presetAmount=params.get("amount");
+
+if(merchant){
+ document.getElementById("businessName").textContent=merchant;
+}
+if(presetAmount && Number(presetAmount)>0){
+ document.getElementById("amount").value=presetAmount;
+ updateAmount();
+}
+
+document.getElementById("amount").addEventListener("input",updateAmount);
+
+function updateAmount(){
+ const value=Number(document.getElementById("amount").value);
+ document.getElementById("amountDisplay").textContent=
+ "KSh "+(value>0?value.toLocaleString("en-KE",{minimumFractionDigits:2}):"0.00");
+}
+
+function chooseMethod(button){
+ document.querySelectorAll(".method").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ selectedMethod=button.dataset.method;
+ document.getElementById("bankFields").classList.toggle("hidden",selectedMethod!=="bank");
+}
+
+function submitPayment(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+ const error=document.getElementById("error");
+
+ error.style.display="none";
+
+ if(!name||!phone||!Number.isFinite(amount)||amount<=0){
+  showError("Please enter your name, phone number and a valid amount.");
+  return;
+ }
+ if(!/^(?:\+254|254|0)?7\d{8}$/.test(phone.replace(/\s/g,""))){
+  showError("Please enter a valid Kenyan mobile number.");
+  return;
+ }
+ if(selectedMethod==="bank"&&!document.getElementById("bank").value){
+  showError("Please select your bank.");
+  return;
+ }
+ if(selectedMethod==="bank"&&!document.getElementById("account").value.trim()){
+  showError("Please enter your bank account number.");
+  return;
+ }
+
+ showError("Checkout interface is ready, but live payment processing has not been connected yet. No money has been requested or transferred.");
+}
+
+function showError(message){
+ const error=document.getElementById("error");
+ error.textContent=message;
+ error.style.display="block";
+}
+</script>
+</body>
+</html>
