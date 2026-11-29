@@ -4,40 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIPS PAY | Merchant Dashboard</title>
+<title>DRIPS PAY | Merchant Portal</title>
 <style>
-:root {
-  --bg:#080b18;
-  --panel:#11162a;
-  --panel2:#171d35;
-  --border:#252c48;
-  --purple:#8b5cf6;
-  --pink:#ec4899;
-  --text:#f4f5ff;
-  --muted:#929bb8;
-  --green:#22c55e;
+:root{
+--bg:#080b18;--panel:#11162a;--panel2:#171d35;
+--border:#252c48;--purple:#8b5cf6;--pink:#ec4899;
+--text:#f4f5ff;--muted:#929bb8;--green:#22c55e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
 .sidebar{
-  width:245px;background:#0c1021;border-right:1px solid var(--border);
-  padding:25px 17px;position:fixed;inset:0 auto 0 0;
-  display:flex;flex-direction:column;z-index:5;
+width:245px;background:#0c1021;border-right:1px solid var(--border);
+padding:25px 17px;position:fixed;inset:0 auto 0 0;
+display:flex;flex-direction:column;z-index:10;transition:.25s
 }
 .logo{font-size:25px;font-weight:900;letter-spacing:1px;margin-bottom:35px}
 .logo span{color:var(--pink)}
 .section-label{font-size:10px;color:var(--muted);letter-spacing:2px;margin:20px 10px 12px}
 .nav button{
-  width:100%;text-align:left;background:transparent;color:var(--muted);
-  border:0;padding:13px 12px;border-radius:10px;margin-bottom:5px;
-  display:flex;gap:12px;align-items:center;
+width:100%;text-align:left;background:transparent;color:var(--muted);
+border:0;padding:13px 12px;border-radius:10px;margin-bottom:5px;
+display:flex;gap:12px;align-items:center
 }
 .nav button:hover,.nav button.active{background:#211a3d;color:white}
 .nav button.active{border-left:3px solid var(--pink)}
@@ -49,10 +39,8 @@ button{font:inherit;cursor:pointer}
 .welcome p,.muted{color:var(--muted);font-size:13px}
 .top-actions{display:flex;gap:12px;align-items:center}
 .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:bold}
-.btn{
-  border:1px solid var(--border);background:var(--panel2);color:white;
-  border-radius:9px;padding:11px 15px;
-}
+.btn{border:1px solid var(--border);background:var(--panel2);color:white;border-radius:9px;padding:11px 15px}
+.btn:hover{border-color:var(--purple)}
 .btn.primary{background:linear-gradient(110deg,var(--purple),var(--pink));border:0}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px}
@@ -63,11 +51,11 @@ button{font:inherit;cursor:pointer}
 .stat-foot{font-size:11px;color:var(--muted)}
 .positive{color:var(--green)}
 .content-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:20px}
-.card-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
 .card-heading h2{font-size:16px}
 .chart{height:190px;display:flex;align-items:end;gap:12px;padding:15px 5px 0;border-bottom:1px solid var(--border)}
-.bar-wrap{flex:1;height:100%;display:flex;align-items:end;justify-content:center;gap:4px;position:relative}
-.bar{width:45%;max-width:23px;border-radius:5px 5px 0 0;background:linear-gradient(to top,var(--purple),var(--pink));opacity:.9}
+.bar-wrap{flex:1;height:100%;display:flex;align-items:end;justify-content:center;gap:4px}
+.bar{width:45%;max-width:23px;border-radius:5px 5px 0 0;background:linear-gradient(to top,var(--purple),var(--pink))}
 .bar.alt{background:#353b60}
 .chart-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;margin-top:10px}
 .qr-box{background:#fff;color:#151525;border-radius:12px;padding:15px;width:140px;height:140px;margin:12px auto;display:grid;place-items:center;text-align:center}
@@ -82,24 +70,34 @@ th{color:var(--muted);font-weight:500}
 .success{background:#123a2a;color:#4ade80}
 .pending{background:#44331a;color:#fbbf24}
 .failed{background:#431f2a;color:#fb7185}
-.customer{display:flex;align-items:center;gap:9px}
-.customer-icon{width:31px;height:31px;background:#28213e;border-radius:50%;display:grid;place-items:center}
-.footer-note{color:var(--muted);font-size:11px;margin-top:20px;text-align:center}
-@media(max-width:1050px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .content-grid{grid-template-columns:1fr}
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:23px;margin-bottom:8px}
+.page-description{color:var(--muted);font-size:13px;margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:17px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select,.field textarea{
+width:100%;padding:12px;background:#0c1021;border:1px solid var(--border);
+border-radius:9px;color:white;outline:none
 }
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
+.notice{padding:14px;background:#211a3d;border:1px solid #493477;border-radius:10px;color:#d8c9ff;font-size:12px;line-height:1.7;margin-bottom:18px}
+.empty{text-align:center;color:var(--muted);padding:38px 15px;font-size:13px}
+.action-row{display:flex;gap:10px;flex-wrap:wrap}
+.footer-note{color:var(--muted);font-size:11px;margin-top:20px;text-align:center}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
- .sidebar{transform:translateX(-100%);transition:.25s}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%;padding:20px 15px}
- .menu-btn{display:block}
- .topbar{align-items:flex-start}
- .welcome h1{font-size:20px}
- .top-actions .btn{display:none}
- .grid{gap:10px}
- .card{padding:15px}
- .stat-value{font-size:20px}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%;padding:20px 15px}
+.menu-btn{display:block}
+.welcome h1{font-size:20px}
+.top-actions .btn{display:none}
+.grid{gap:10px}
+.card{padding:15px}
+.stat-value{font-size:20px}
+.form-grid{grid-template-columns:1fr}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
@@ -111,37 +109,39 @@ th{color:var(--muted);font-weight:500}
   <div class="logo">DRIPS<span>PAY</span></div>
   <div class="section-label">MAIN MENU</div>
   <nav class="nav">
-    <button class="active">▦ Dashboard</button>
-    <button>⇄ Transactions</button>
-    <button>▣ QR Payments</button>
-    <button>▤ Payment Links</button>
-    <button>▧ Customers</button>
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="transactions">⇄ Transactions</button>
+    <button data-page="qr">▣ QR Payments</button>
+    <button data-page="links">▤ Payment Links</button>
+    <button data-page="customers">▧ Customers</button>
     <div class="section-label">ACCOUNT</div>
-    <button>⚙ Settings</button>
-    <button>◉ Support</button>
+    <button data-page="settings">⚙ Settings</button>
+    <button data-page="support">◉ Support</button>
   </nav>
   <div class="sidebar-bottom">
-    <button class="nav" style="background:none;color:var(--muted);border:0;padding:10px">↪ Sign out</button>
+    <button class="nav" id="signout" style="background:none;color:var(--muted);border:0;padding:10px">↪ Sign out</button>
     <div class="muted" style="font-size:10px;padding:10px">DRIPS PAY · Merchant Portal</div>
   </div>
 </aside>
 
 <main class="main">
-  <header class="topbar">
-    <div style="display:flex;gap:12px;align-items:center">
-      <button class="btn menu-btn" onclick="toggleMenu()">☰</button>
-      <div class="welcome">
-        <h1>Dashboard</h1>
-        <p>Welcome back to your business overview.</p>
-      </div>
+<header class="topbar">
+  <div style="display:flex;gap:12px;align-items:center">
+    <button class="btn menu-btn" id="menuButton">☰</button>
+    <div class="welcome">
+      <h1 id="pageHeading">Dashboard</h1>
+      <p id="pageSubheading">Welcome back to your business overview.</p>
     </div>
-    <div class="top-actions">
-      <button class="btn">🔔 Notifications</button>
-      <div class="avatar">M</div>
-    </div>
-  </header>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="notifications">🔔 Notifications</button>
+    <div class="avatar">M</div>
+  </div>
+</header>
 
-  <section class="grid">
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="grid">
     <div class="card">
       <div class="stat-top"><span class="stat-label">Total Revenue</span><span class="stat-icon">💰</span></div>
       <div class="stat-value">KSh 0.00</div>
@@ -162,14 +162,11 @@ th{color:var(--muted);font-weight:500}
       <div class="stat-value">0</div>
       <div class="stat-foot">Awaiting confirmation</div>
     </div>
-  </section>
+  </div>
 
-  <section class="content-grid">
+  <div class="content-grid">
     <div class="card">
-      <div class="card-heading">
-        <h2>Payment Overview</h2>
-        <span class="muted">Last 7 days</span>
-      </div>
+      <div class="card-heading"><h2>Payment Overview</h2><span class="muted">Last 7 days</span></div>
       <div class="chart">
         <div class="bar-wrap"><div class="bar alt" style="height:18%"></div><div class="bar" style="height:25%"></div></div>
         <div class="bar-wrap"><div class="bar alt" style="height:32%"></div><div class="bar" style="height:40%"></div></div>
@@ -182,40 +179,167 @@ th{color:var(--muted);font-weight:500}
       <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
       <p class="footer-note">Illustrative chart — live transaction data not connected.</p>
     </div>
-
     <div class="card qr-card">
       <div class="card-heading"><h2>Your QR Checkout</h2><span class="muted">Preview</span></div>
-      <div class="qr-box">
-        <div class="qr-pattern">DRIPS PAY<br>QR PREVIEW<br>NOT ACTIVE</div>
+      <div class="qr-box"><div class="qr-pattern">DRIPS PAY<br>QR PREVIEW<br>NOT ACTIVE</div></div>
+      <p>A real merchant QR code will be generated after account setup.</p>
+      <button class="btn primary" style="margin-top:14px" data-go="qr">Create QR Code</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-heading"><h2>Recent Transactions</h2><button class="btn" data-go="transactions">View all</button></div>
+    <div class="empty">No transactions yet. Verified payments will appear here.</div>
+  </div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="page" id="transactions">
+  <h2 class="page-title">Transactions</h2>
+  <p class="page-description">View and track payments made to your business.</p>
+  <div class="card">
+    <div class="card-heading"><h2>All Transactions</h2><span class="muted">0 records</span></div>
+    <div class="empty">No transactions recorded yet.<br>Verified payments will appear here after payment integration.</div>
+  </div>
+</section>
+
+<!-- QR PAYMENTS -->
+<section class="page" id="qr">
+  <h2 class="page-title">QR Payments</h2>
+  <p class="page-description">Your business QR checkout management.</p>
+  <div class="card qr-card">
+    <h2>Your Merchant QR Code</h2>
+    <div class="qr-box"><div class="qr-pattern">DRIPS PAY<br>QR PREVIEW<br>NOT ACTIVE</div></div>
+    <p>This is a preview only. It is not a working payment QR code yet.</p>
+    <div class="notice" style="margin-top:18px;text-align:left">Your real QR code will be connected to your merchant account and checkout page after backend setup.</div>
+    <button class="btn primary" id="qrInfo">QR setup information</button>
+  </div>
+</section>
+
+<!-- PAYMENT LINKS -->
+<section class="page" id="links">
+  <h2 class="page-title">Payment Links</h2>
+  <p class="page-description">Create and manage links customers can use to reach your checkout.</p>
+  <div class="card">
+    <div class="notice">Payment link creation is not connected to the backend yet. No real payment link can be created at this stage.</div>
+    <div class="field"><label>Payment description</label><input id="linkDescription" placeholder="e.g. Product purchase"></div>
+    <div class="field"><label>Amount (KSh)</label><input id="linkAmount" type="number" min="1" placeholder="Enter amount"></div>
+    <button class="btn primary" id="createLink">Prepare payment link</button>
+    <div id="linkMessage" class="muted" style="margin-top:15px"></div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section class="page" id="customers">
+  <h2 class="page-title">Customers</h2>
+  <p class="page-description">Your customer directory.</p>
+  <div class="card">
+    <div class="card-heading"><h2>Customer List</h2><span class="muted">0 customers</span></div>
+    <div class="empty">No customers yet. Customer records will appear here when verified transactions are connected.</div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <h2 class="page-title">Merchant Settings</h2>
+  <p class="page-description">Manage your business information and payment destination.</p>
+  <div class="card">
+    <div class="notice">This form is currently a frontend preview. Saving here does not yet update your secure merchant database.</div>
+    <div class="form-grid">
+      <div class="field"><label>Business name</label><input id="businessName" placeholder="Your business name"></div>
+      <div class="field"><label>Contact person</label><input id="contactName" placeholder="Your name"></div>
+      <div class="field"><label>Business phone</label><input id="businessPhone" placeholder="07XXXXXXXX"></div>
+      <div class="field"><label>Payment destination</label>
+        <select id="paymentMethod">
+          <option value="">Select payment method</option>
+          <option>M-Pesa Number</option>
+          <option>M-Pesa Till</option>
+          <option>Paybill</option>
+          <option>Bank Account</option>
+        </select>
       </div>
-      <p>This is a design preview. A real merchant QR code will be generated after account setup.</p>
-      <button class="btn primary" style="margin-top:14px" onclick="alert('QR generation will be enabled after merchant setup.')">Create QR Code</button>
     </div>
-  </section>
+    <button class="btn primary" id="saveSettings">Save preview</button>
+    <p class="muted" id="settingsMessage" style="margin-top:14px"></p>
+  </div>
+</section>
 
-  <section class="card">
-    <div class="card-heading">
-      <h2>Recent Transactions</h2>
-      <button class="btn">View all</button>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Customer</th><th>Reference</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:35px">No transactions yet. Verified payments will appear here.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+<!-- SUPPORT -->
+<section class="page" id="support">
+  <h2 class="page-title">Support</h2>
+  <p class="page-description">Help and assistance for your merchant account.</p>
+  <div class="card">
+    <h2 style="margin-bottom:15px">DRIPS PAY Help Centre</h2>
+    <p class="muted" style="line-height:1.8">Need help with your merchant dashboard, QR checkout or payment setup?</p>
+    <div class="notice" style="margin-top:18px">Support contact details will be added when the owner administration system is ready.</div>
+  </div>
+</section>
 
-  <p class="footer-note">© 2026 DRIPS PAY. Secure merchant payment management.</p>
+<p class="footer-note">© 2026 DRIPS PAY · Merchant Portal</p>
 </main>
 </div>
 
 <script>
-function toggleMenu(){
-  document.getElementById('sidebar').classList.toggle('open');
+const pageNames={
+dashboard:["Dashboard","Welcome back to your business overview."],
+transactions:["Transactions","Review your payment activity."],
+qr:["QR Payments","Manage your merchant QR checkout."],
+links:["Payment Links","Prepare customer checkout links."],
+customers:["Customers","Manage your customer directory."],
+settings:["Settings","Manage your merchant account."],
+support:["Support","Get help with DRIPS PAY."]
+};
+
+function openPage(name){
+  if(!pageNames[name])return;
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(name).classList.add("active");
+  document.querySelectorAll(".nav button[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===name);
+  });
+  document.getElementById("pageHeading").textContent=pageNames[name][0];
+  document.getElementById("pageSubheading").textContent=pageNames[name][1];
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo(0,0);
 }
+
+document.querySelectorAll(".nav button[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>openPage(button.dataset.page));
+});
+document.querySelectorAll("[data-go]").forEach(button=>{
+  button.addEventListener("click",()=>openPage(button.dataset.go));
+});
+document.getElementById("menuButton").addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+});
+document.getElementById("notifications").addEventListener("click",()=>{
+  alert("You have no new notifications.");
+});
+document.getElementById("signout").addEventListener("click",()=>{
+  alert("Sign out will be enabled after merchant authentication is connected.");
+});
+document.getElementById("qrInfo").addEventListener("click",()=>{
+  alert("A real QR code will be activated after merchant account and backend setup.");
+});
+document.getElementById("createLink").addEventListener("click",()=>{
+  const description=document.getElementById("linkDescription").value.trim();
+  const amount=Number(document.getElementById("linkAmount").value);
+  const message=document.getElementById("linkMessage");
+  if(!description||!Number.isFinite(amount)||amount<=0){
+    message.textContent="Please enter a description and a valid amount.";
+    return;
+  }
+  message.textContent="Details received. Real payment link creation requires backend integration.";
+});
+document.getElementById("saveSettings").addEventListener("click",()=>{
+  const business=document.getElementById("businessName").value.trim();
+  const method=document.getElementById("paymentMethod").value;
+  const message=document.getElementById("settingsMessage");
+  if(!business||!method){
+    message.textContent="Please enter your business name and select a payment destination.";
+    return;
+  }
+  message.textContent="Preview details entered. They have not been saved to the merchant database.";
+});
 </script>
 </body>
 </html>
